@@ -1,0 +1,52 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Face Emotion Detector</title>
+  <style>
+    /* small internal style to make the form readable — still "no external CSS" */
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .container { max-width: 600px; margin: auto; }
+    label { display:block; margin-top:10px; }
+    input[type="text"], input[type="email"], input[type="number"] { width:100%; padding:8px; box-sizing:border-box; }
+    .result { margin-top:20px; padding:10px; border:1px solid #ddd; background:#f9f9f9; }
+    .preview { margin-top:10px; max-width:200px; max-height:200px; }
+    button { margin-top:15px; padding:10px 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Face Emotion Detector</h1>
+    <p>Fill your info and upload a photo. The app will predict your facial emotion and save your data.</p>
+
+    {% if result %}
+      <div class="result">
+        <strong>Prediction:</strong> {{ result }}
+        {% if image_url %}
+          <div>
+            <p>Uploaded image:</p>
+            <img src="{{ image_url }}" alt="Uploaded photo" class="preview" />
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <form method="POST" action="/predict" enctype="multipart/form-data">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" min="1" max="120">
+
+      <label for="photo">Upload photo (png/jpg/jpeg/gif)</label>
+      <input type="file" id="photo" name="photo" accept="image/*" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
